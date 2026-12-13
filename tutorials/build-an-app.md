@@ -66,8 +66,8 @@ purpose. If the request subject were under `orders.>`, the stream would store th
 request. The stream's storage acknowledgment would then answer the request before
 the app does.
 
-Save the code for your language as a single file. Install its dependencies. Run it
-in your second terminal:
+Save the code for your language as a single file. In your second terminal,
+install its dependencies and run it:
 
 <Tabs groupId="lang">
 <TabItem value="go" label="Go" default>
@@ -111,7 +111,7 @@ func main() {
 }
 ```
 
-Save it as `main.go`. Then run these commands to create the module and run the app:
+Save it as `main.go`. Then run these commands to set up the module and run the app:
 
 ```bash
 go mod init orders-app

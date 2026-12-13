@@ -7,7 +7,7 @@ description: Create your first stream, publish to it, and replay stored messages
 
 # 4. Persist messages with JetStream
 
-So far the server didn't store your messages. A subscriber that isn't listening
+So far the server hasn't stored your messages. A subscriber that isn't listening
 at the moment you publish never sees them. In this tutorial you turn on JetStream,
 create a **stream** that stores messages durably, publish a few, and then
 **replay** them from the very beginning. By the end you'll have proof that
@@ -125,7 +125,7 @@ read again afterward.
 ## Next
 
 - Next tutorial: [Read a stream with a durable consumer](/tutorials/stream-consumer)
-  — a reader that tracks what it processed and resumes after a restart.
+  — a reader that tracks what it has processed and resumes after a restart.
 - Understand how this works: the [JetStream deep dive](/learn/jetstream) explains
   what a stream really is. [Your first stream](/learn/jetstream/your-first-stream)
   walks through every value JetStream filled in for you.

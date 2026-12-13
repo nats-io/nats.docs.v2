@@ -67,7 +67,7 @@ You should see the same waiting line:
 ```
 
 You now have two workers in one group. Both terminals are idle. Neither
-worker received anything yet.
+worker has received anything yet.
 
 ## Step 4: Publish the work
 

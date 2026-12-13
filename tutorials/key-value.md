@@ -86,7 +86,7 @@ The watch first replays the current value, then waits:
 [2026-06-09 10:14:22] PUT profiles > sue.color: blue
 ```
 
-Leave the watch running. Here's the flow you just created: a writer puts
+Leave the watch running. Here's the flow you've just set up: a writer puts
 a value, and the watcher receives it live.
 
 <div class="nats-flow" data-scenario="kvWatchAnimated" data-width="600" data-height="350"></div>

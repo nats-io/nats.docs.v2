@@ -77,8 +77,8 @@ nats-server --version
 
 ## Step 2: Start the server
 
-If you started the server with Docker in Step 1, it's already running. Leave
-that terminal alone. Skip to Step 3.
+If you started the server with Docker in Step 1, skip to Step 3. The server
+already runs in that terminal, so leave it alone.
 
 Otherwise, in your first terminal, start the server:
 
@@ -147,7 +147,7 @@ delivers a fresh copy to every active subscriber on the subject.
 
 ## What you built
 
-You have a running NATS server, and you sent your first message
+You have a running NATS server, and you've sent your first message
 through it. One terminal subscribed to the `greet` subject, another
 published to it, and the message arrived. The same pub/sub works from
 any NATS client, which is what the code tabs above show.
