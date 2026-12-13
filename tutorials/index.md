@@ -7,9 +7,9 @@ description: Hand-held, start-to-finish tutorials that get you a working NATS re
 
 # Tutorials
 
-Tutorials take you by the hand and get you a small, complete, working result. Each
-one is a short happy path: run the commands, see the output you're told to expect,
-and you're done. No detours, no edge cases, no "it depends" — just steps that work.
+Tutorials guide you to a small, complete, working result. Each one is a short
+happy path: run the commands, see the output you're told to expect, and you're
+done. They skip detours, edge cases and "it depends" answers. Every step works.
 
 That's the difference from the rest of the docs:
 

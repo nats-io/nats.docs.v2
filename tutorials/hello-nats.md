@@ -13,8 +13,8 @@ import TabItem from '@theme/TabItem';
 In this tutorial you install NATS, start a server, and send your first
 message. You'll subscribe to a **subject** in one terminal, publish a
 message to it from another, and watch it arrive. By the end you'll
-have a working NATS server on your machine, and you'll have moved a
-message through it from both the CLI and a client.
+have a working NATS server on your machine. You'll also move a message
+through it from both the CLI and a client.
 
 ## What you'll need
 
@@ -69,7 +69,7 @@ nats --version
 
 You should see a version number, for example `nats version 0.4.0`. If you
 installed the server directly (Homebrew or the Linux script, not Docker),
-check it too — you should see something like `nats-server: v2.11.0`:
+check it too. You should see something like `nats-server: v2.11.0`:
 
 ```bash
 nats-server --version
@@ -77,8 +77,8 @@ nats-server --version
 
 ## Step 2: Start the server
 
-If you started the server with Docker in Step 1, it's already running — leave
-that terminal alone and skip to Step 3.
+If you started the server with Docker in Step 1, it's already running. Leave
+that terminal alone. Skip to Step 3.
 
 Otherwise, in your first terminal, start the server:
 
@@ -118,7 +118,7 @@ Publish `Hello NATS!` to `greet`:
 
 <div class="nats-example" data-type="tutorials-hello-nats-publish" data-languages="cli,js,go,python,java,rust,csharp,c"></div>
 
-In this third terminal you should see the publish confirmed:
+In this third terminal you should see the CLI report the publish:
 
 ```
 17:42:09 Published 11 bytes to "greet"
@@ -141,14 +141,14 @@ Here's an animation of the publish-to-subscriber path you just ran:
 
 <div class="nats-flow" data-scenario="publishSubscribeAnimated" data-width="600" data-height="350"></div>
 
-Publish a few more times from the third terminal and watch the counter
+Publish a few more times from the third terminal. Watch the counter
 in the second terminal climb: `[#2]`, `[#3]`, and so on. Each publish
 delivers a fresh copy to every active subscriber on the subject.
 
 ## What you built
 
-You have a running NATS server, and you've sent your first message
-through it: one terminal subscribed to the `greet` subject, another
+You have a running NATS server, and you sent your first message
+through it. One terminal subscribed to the `greet` subject, another
 published to it, and the message arrived. The same pub/sub works from
 any NATS client, which is what the code tabs above show.
 

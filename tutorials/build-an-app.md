@@ -12,8 +12,8 @@ import TabItem from '@theme/TabItem';
 
 This is the capstone: one small, runnable app that combines everything from
 the earlier tutorials. It connects to NATS, publishes order events into a
-JetStream stream, and answers a request that reports how many orders it has
-seen. Run it once and watch all three patterns work together:
+JetStream stream, and answers a request with its current order count.
+Run it once and watch all three patterns work together:
 publish/subscribe, request/reply, and a stream that keeps your messages.
 
 ## What you'll need
@@ -48,7 +48,7 @@ message published on subjects under `orders.>`:
 
 <div class="nats-example" data-type="tutorials-build-an-app-create-stream" data-languages="cli,js,go,python,java,rust,csharp,c"></div>
 
-You should see a confirmation summarizing the new stream:
+You should see a summary of the new stream:
 
 ```
 Stream ORDERS was created
@@ -59,14 +59,15 @@ Subjects: orders.>
 
 ## Step 3: Write and run the app
 
-Now write the app itself. It connects to NATS, publishes three order events into
-the stream, then subscribes to `app.orders.count` and replies to any request with the
-running total it published. The request subject sits outside `orders.>` on
-purpose: a subject under `orders.>` would be stored by the stream, and the
-stream's storage acknowledgment would answer the request before the app does.
+Now write the app itself. It connects to NATS and publishes three order events
+into the stream. Then it subscribes to `app.orders.count` and replies to any request
+with the running total it published. The request subject sits outside `orders.>` on
+purpose. If the request subject were under `orders.>`, the stream would store the
+request. The stream's storage acknowledgment would then answer the request before
+the app does.
 
-Save the code for your language as a single file, then install its
-dependencies and run it in your second terminal:
+Save the code for your language as a single file. Install its dependencies. Run it
+in your second terminal:
 
 <Tabs groupId="lang">
 <TabItem value="go" label="Go" default>
@@ -110,7 +111,7 @@ func main() {
 }
 ```
 
-Save it as `main.go`, then set up the module and run it:
+Save it as `main.go`. Then run these commands to create the module and run the app:
 
 ```bash
 go mod init orders-app
@@ -152,8 +153,8 @@ import { jetstream } from "@nats-io/jetstream";
 })();
 ```
 
-Save it as `app.mjs` (the `.mjs` extension enables the `import` syntax),
-then install the dependencies and run it:
+Save it as `app.mjs` (the `.mjs` extension enables the `import` syntax).
+Then run these commands to install the dependencies and run the app:
 
 ```bash
 npm install @nats-io/transport-node @nats-io/jetstream
@@ -172,7 +173,7 @@ ready: send a request to app.orders.count
 
 Leave the app running.
 
-## Step 4: Confirm the events landed in the stream
+## Step 4: Check that the events landed in the stream
 
 Open a third terminal. Read the messages your app stored in the `ORDERS` stream:
 
@@ -196,19 +197,19 @@ Still in your third terminal, send a request to the app on `app.orders.count`:
 
 <div class="nats-example" data-type="tutorials-build-an-app-call-app" data-languages="cli,js,go,python,java,rust,csharp,c"></div>
 
-You should see the app's reply come straight back:
+You should get the app's reply right away:
 
 ```
 3 orders
 ```
 
-That's it — the app answered your request with the total it published.
+The app answered your request with the total it published.
 
 ## What you built
 
 A single app that connects to NATS, publishes order events into a durable stream,
-and answers a live request with a computed total: publish/subscribe, JetStream,
-and request/reply working together in one program.
+and answers a live request with a computed total. Publish/subscribe, JetStream,
+and request/reply work together in one program.
 
 ## Next
 

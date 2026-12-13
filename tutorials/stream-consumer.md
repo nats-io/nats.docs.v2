@@ -8,9 +8,10 @@ description: Read a stream with a durable consumer, acknowledge each message, an
 # 5. A consumer that survives restarts
 
 In the [previous tutorial](/tutorials/first-stream) you stored messages in a
-**stream**. Now you'll read them with a durable **consumer**: pull each
-message, acknowledge it, then stop and start again and watch the consumer
-pick up exactly where it left off — no message read twice, none skipped.
+**stream**. Now you'll read them with a durable **consumer**. You'll pull each
+message and acknowledge it. Then you'll stop and start again and watch the
+consumer pick up exactly where it left off. It reads no message twice and
+skips none.
 
 <div class="nats-flow" data-scenario="jetStreamConsumersAnimated" data-width="600" data-height="350"></div>
 
@@ -18,7 +19,7 @@ pick up exactly where it left off — no message read twice, none skipped.
 
 - The `nats` CLI installed.
 - A `nats-server` running with JetStream enabled, and the `EVENTS` stream with a
-  few messages in it, which is what you set up in
+  few messages in it. You did this in
   [Tutorial 4: Persist messages with JetStream](/tutorials/first-stream). Keep
   that server running.
 
@@ -26,7 +27,7 @@ pick up exactly where it left off — no message read twice, none skipped.
 
 So the sequence numbers in this tutorial line up, reset the `EVENTS` stream to
 a known state. Purging a stream keeps counting sequences from where it left
-off, so instead delete the stream you created in Tutorial 4 and re-create it,
+off. So instead, delete the stream you created in Tutorial 4. Then re-create it,
 which starts sequences again at 1:
 
 ```bash
@@ -34,14 +35,14 @@ nats stream rm EVENTS --force
 nats stream add EVENTS --subjects "events.>" --defaults
 ```
 
-The delete prints nothing; the re-create prints the new stream's configuration,
+The delete prints nothing. The re-create prints the new stream's configuration,
 ending with:
 
 ```
 Stream EVENTS was created
 ```
 
-Now publish three fresh messages for the consumer to work through:
+Now publish three fresh messages for the consumer to process:
 
 ```bash
 nats pub events.page_loaded '{"page":"/home"}' --jetstream
@@ -49,7 +50,7 @@ nats pub events.input_changed '{"field":"email"}' --jetstream
 nats pub events.page_loaded '{"page":"/pricing"}' --jetstream
 ```
 
-You should see each publish confirmed by the server, along with the sequence
+You should see the server acknowledge each publish, along with the sequence
 the stream assigned it:
 
 ```
@@ -61,7 +62,7 @@ the stream assigned it:
 14:22:01 Stored in Stream: EVENTS Sequence: 3
 ```
 
-Confirm the stream now holds exactly your three messages:
+Check that the stream now holds exactly your three messages:
 
 ```bash
 nats stream info EVENTS
@@ -110,8 +111,8 @@ Acknowledged message
 ```
 
 `{"page":"/home"}` is the message body, the first one you published. `pending: 2`
-tells you two more messages are waiting, and the `Acknowledged message` line
-confirms the server recorded that you're done with this one.
+tells you two more messages are waiting. The `Acknowledged message` line shows
+that the server recorded that you're done with this one.
 
 Run the same command once more to read and acknowledge the second message:
 
@@ -123,7 +124,7 @@ You should see `{"field":"email"}`, with `cons seq: 2` and `pending: 1`.
 
 ## Step 4: Check how far you've read
 
-Look at how far the consumer has progressed:
+Look at the consumer's progress:
 
 ```bash
 nats consumer info EVENTS worker
@@ -144,15 +145,15 @@ pull will hand you message 3.
 
 ## Step 5: Restart and resume
 
-Now simulate a restart. Stop the server with `Ctrl+C` in its terminal, then
-start it again the same way you did in Tutorial 4 so it reads the stream and
-consumer back from where it stored them:
+Now simulate a restart. Stop the server with `Ctrl+C` in its terminal. Then
+start it again the same way you did in Tutorial 4. The server reads the stream
+and consumer back from where it stored them:
 
 ```bash
 nats-server -js
 ```
 
-The stream and the consumer come back exactly as they were. Pull the next
+The stream and the consumer return exactly as they were. Pull the next
 message:
 
 ```bash
@@ -170,13 +171,13 @@ Acknowledged message
 ```
 
 The consumer picked up right where it left off. `pending: 0` means you've now
-read every message. Nothing was redelivered, and nothing was missed.
+read every message. The consumer redelivered nothing and missed nothing.
 
 ## What you built
 
 A durable consumer that pulls messages from a stream, acknowledges each one, and
-resumes after a restart, so your reader always picks up exactly where it left
-off, with nothing read twice and nothing skipped.
+resumes after a restart. Your reader always picks up exactly where it left off.
+It reads nothing twice and skips nothing.
 
 ## Next
 
