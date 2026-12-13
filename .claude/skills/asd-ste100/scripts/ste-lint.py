@@ -1899,6 +1899,48 @@ def _front_matter(text):
     return "\n" * (end + 1) + "\n".join(lines[end + 1:]), pieces
 
 
+_FENCE_OPEN = re.compile(r"^[ \t>]*(?:[-*+]\s+|\d+[.)]\s+)*(`{3,}|~{3,})")
+_COMMENT = re.compile(r"<!--.*?-->", re.S)
+# GitHub escapes the tags its tag filter disallows and shows them as text.
+_TAG = re.compile(r"<(?!(?i:title|textarea|style|xmp|iframe|noembed|noframes|script|plaintext)\b)[A-Za-z][\w:.-]*(?:\s+[^\s\"'=<>/`]+(?:\s*=\s*(?:\"[^\"]*\"|'[^']*'|\{[^{}]*\}|[^\s\"'=<>`]+))?)*\s*/?>")
+_ATTR_VALUE = re.compile(r"=\s*(\"[^\"]*\"|'[^']*'|\{[^{}]*\})")
+_MDX_ESM = re.compile(r"^(?:import\s+(?:.+\s+from\s+)?[\"']|export\s+(?:const|let|var|function|class|async|default|\{|\*))")
+
+
+def _blank(text):
+    return "".join("\n" if c == "\n" else " " for c in text)
+
+
+def _mask_markup(text):
+    """Blank what a reader never sees, keeping every line and column: the inside
+    of HTML comments, attribute values in HTML and JSX tags, and MDX import and
+    export lines. Fenced code is left to the parser."""
+    out, fence, prev, in_esm = [], None, "", False
+    for line in text.split("\n"):
+        after_blank, prev = not prev.strip(), line
+        m = _FENCE_OPEN.match(line)
+        if fence:
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence) and not line[m.end():].strip():
+                fence = None
+            out.append(line)
+            continue
+        if m:
+            fence = m.group(1)
+            out.append(line)
+            continue
+        # MDX reads import and export only at the start of a paragraph, and a run of
+        # them is one block.
+        in_esm = bool(line.strip()) and ((after_blank or in_esm) and bool(_MDX_ESM.match(line)))
+        out.append(_blank(line) if in_esm else line)
+    text = "\n".join(out)
+    # A comment that holds a fence or a quote is left to the parser, which knows
+    # where a container ends the HTML block before "-->".
+    text = _COMMENT.sub(lambda c: c.group() if re.search(r"```|~~~|\n\s*>", c.group())
+                        else "<!--" + _blank(c.group()[4:-3]) + "-->", text)
+    return _TAG.sub(lambda t: _ATTR_VALUE.sub(lambda v: v.group()[:v.start(1) - v.start()] + v.group(1)[0]
+                                              + _blank(v.group(1)[1:-1]) + v.group(1)[-1], t.group()), text)
+
+
 class _ItemStack(list):
     """The content indents of the list items that hold the open item, with the quote
     depth of each item in DEPTHS."""
@@ -1925,6 +1967,7 @@ class _ItemStack(list):
 
 def lint(text, filename="<stdin>"):
     text, description = _front_matter(text)
+    text = _mask_markup(text)
     findings = []
     words_total = 0
     fence = None
@@ -2171,7 +2214,7 @@ def lint(text, filename="<stdin>"):
                 if fence_line == raw_line:
                     leave_items(fence_depth, raw_line)
                 fence_item_indent = _fence_item_indent(fence_line, raw_line, fence, list_indent, list_depth)
-                fence_parent = ((list_indent, list_stack[:], list_depth)
+                fence_parent = ((list_indent, list_stack.copy(), list_depth)
                                 if fence_line != raw_line and list_indent and list_depth < fence[1]
                                 and _indent_width(_strip_quotes(raw_line.expandtabs(4), list_depth)[1]) >= list_indent
                                 else None)
@@ -2409,6 +2452,19 @@ def report(findings, words_total, as_json, hard_count, baseline):
 
 
 def selftest():
+    # Markup a reader never sees is not prose.
+    for hidden_markup in ('<div style="color: red;">\n\nText.\n\n</div>\n',
+                          "<!-- robust; seamless -->\n",
+                          "<!--\nrobust; seamless\n-->\n",
+                          "import Tabs from '@theme/Tabs';\nimport TabItem from '@theme/TabItem';\n\nText here.\n",
+                          '<div class="nats-example" data-type="backup-validate"></div>\n\nCheck the stream.\n'):
+        assert lint(hidden_markup)[0] == [], (hidden_markup, lint(hidden_markup)[0])
+    assert lint("```js\nimport x from 'y';\n```\n")[0] == []
+    assert "semicolon" in {f["rule"] for f in lint("Text\nexport is refused; the server stops.\n")[0]}
+    assert [f["rule"] for f in lint("<p>Read it; then stop.</p>\n")[0]] == ["semicolon"]
+    # A list that resumes after a quoted fence keeps its item depths.
+    lint("- Outer\n  > - ~~~\n  >   code\n  After.\n  - Child.\n")
+
     bad = ("The panel is removed; spin up the job. "
            "Perform an analysis of the seamless log. "
            "We have received the report.")

@@ -57,6 +57,9 @@ length within about 10%.
 
 ## Checks
 
+- The linter flags `delete` and `remove` in one page as synonym rotation.
+  The terms table keeps them apart, so that finding is expected where each
+  names its own operation.
 - `npm run typecheck` passes.
 - `npm run build` passes. A broken link fails it.
 - Code blocks, `nats-example` and `nats-flow` tags, imports, `Tabs`
