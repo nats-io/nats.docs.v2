@@ -135,6 +135,9 @@ voice means making complex things simple (Orwell's rules), not performing wit.
   before using it.
 - Headings are plain and descriptive; doc page-title H1s use an action verb (p20).
 - Progressive complexity (simple → advanced); link to Reference for exhaustive details.
+- Follow the `docs-style` skill (`.claude/skills/docs-style/`) with
+  `.dev/docs-style.md`. Steps, prerequisites and fixes follow ASD-STE100;
+  explanation follows the rules here. Run its linter on every page you touch.
 
 **Hard bans (the AI-style tics):**
 - "X is not Y. It's Z." / "It does not mean…" as a device — allowed only when the
