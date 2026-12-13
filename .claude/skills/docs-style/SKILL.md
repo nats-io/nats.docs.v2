@@ -65,6 +65,15 @@ code and command output, logs, config, file and test names, and quoted spec
 or tool text. Don't add a cause, frequency or mechanism the source didn't
 state. Check it against the code or leave it out.
 
+Splitting a sentence must not change what governs what. A condition stays on
+every instruction it covers: "If you ran Docker, skip to Step 3", not "If you
+ran Docker, it's running. Skip to Step 3." A step that names where to run it
+keeps that for every command it covers.
+
+Keep a present perfect that says something is still true: "the server hasn't
+stored your messages" is not "didn't". Keep contractions where the repository
+asks for them.
+
 Changing a heading's words changes its anchor. Fix every link to it.
 
 Internal pages, where the repository has them, keep what public pages cut,
