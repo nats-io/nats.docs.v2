@@ -220,7 +220,7 @@ types:
           connections get dropped follows map iteration order.
         type: integer
         aliases:
-          - max_conns
+          - max_conn
         description: |-
           The maximum number of concurrent connections for this account.
 
