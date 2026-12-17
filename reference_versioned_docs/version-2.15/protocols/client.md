@@ -70,6 +70,11 @@ The valid options are as follows, encoded as JSON:
 | `nonce`           | The nonce for use in CONNECT.                                                                                                                                           | string   | optional |
 | `cluster`         | The name of the cluster.                                                                                                                                                | string   | optional |
 | `domain`          | The configured NATS domain of the server.                                                                                                                               | string   | optional |
+| `xkey`            | The server's public X25519 curve key, used to encrypt auth callout requests. Omitted when the server runs in FIPS 140 mode.                                             | string   | optional |
+| `api_lvl`         | The highest JetStream API level the server supports. (2.12+)                                                                                                            | int      | optional |
+| `connect_info`    | If this is true, this `INFO` answers the client's `CONNECT`. Sent after the first `PING` to clients that send `"protocol":1`. (2.12+)                                   | bool     | optional |
+| `remote_account`  | The name of the account the client is bound to. Sent only in the `INFO` with `connect_info`. (2.12+)                                                                    | string   | optional |
+| `acc_is_sys`      | If this is true, the client is bound to the system account. Sent only in the `INFO` with `connect_info`. (2.12+)                                                        | bool     | optional |
 
 #### connect_urls
 
