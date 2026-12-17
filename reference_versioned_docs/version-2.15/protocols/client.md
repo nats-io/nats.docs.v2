@@ -49,8 +49,8 @@ The valid options are as follows, encoded as JSON:
 | `server_name`     | The name of the NATS server.                                                                                                                                            | string   | always   |
 | `version`         | The version of NATS.                                                                                                                                                    | string   | always   |
 | `go`              | The version of golang the NATS server was built with.                                                                                                                   | string   | always   |
-| `host`            | The IP address used to start the NATS server, by default this will be `0.0.0.0` and can be configured with `-client_advertise host:port`.                               | string   | always   |
-| `port`            | The port number the NATS server is configured to listen on.                                                                                                             | int      | always   |
+| `host`            | The host from `client_advertise` if set, otherwise the host the server listens on (by default `0.0.0.0`). Can be an IP address or a hostname. Same for every client.    | string   | always   |
+| `port`            | The port from `client_advertise` if it includes one, otherwise the port the server listens on.                                                                          | int      | always   |
 | `headers`         | Whether the server supports headers.                                                                                                                                    | bool     | always   |
 | `max_payload`     | Maximum payload size, in bytes, that the server will accept from the client.                                                                                            | int      | always   |
 | `proto`           | An integer indicating the protocol version of the server. The server version 1.2.0 sets this to `1` to indicate that it supports the "Echo" feature.                    | int      | always   |
@@ -64,7 +64,6 @@ The valid options are as follows, encoded as JSON:
 | `ldm`             | If the server supports _Lame Duck Mode_ notifications, and the current server has transitioned to lame duck, `ldm` will be set to `true`.                               | bool     | optional |
 | `git_commit`      | The git hash at which the NATS server was built.                                                                                                                        | string   | optional |
 | `jetstream`       | Whether the server supports JetStream.                                                                                                                                  | bool     | optional |
-| `ip`              | The IP of the server.                                                                                                                                                   | string   | optional |
 | `client_id`       | The ID of the client.                                                                                                                                                   | string   | optional |
 | `client_ip`       | The IP of the client.                                                                                                                                                   | string   | optional |
 | `nonce`           | The nonce for use in CONNECT.                                                                                                                                           | string   | optional |
