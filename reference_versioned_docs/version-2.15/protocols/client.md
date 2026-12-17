@@ -49,7 +49,7 @@ The valid options are as follows, encoded as JSON:
 | `server_name`     | The name of the NATS server.                                                                                                                                            | string   | always   |
 | `version`         | The version of NATS.                                                                                                                                                    | string   | always   |
 | `go`              | The version of golang the NATS server was built with.                                                                                                                   | string   | always   |
-| `host`            | The IP address or hostname from `client_advertise`, or the listening host (default `0.0.0.0`). WebSocket clients receive the WebSocket listener's host.                 | string   | always   |
+| `host`            | TCP clients receive the host portion of `client_advertise` when configured, otherwise the listening host (default `0.0.0.0`). WebSocket clients receive the WebSocket listener's host. | string   | always   |
 | `port`            | The port from `client_advertise`, or the listening port if omitted or set to `0` or `-1`. WebSocket clients receive the WebSocket listener's port.                      | int      | always   |
 | `headers`         | Whether the server supports headers.                                                                                                                                    | bool     | always   |
 | `max_payload`     | Maximum payload size, in bytes, that the server will accept from the client.                                                                                            | int      | always   |
@@ -59,7 +59,7 @@ The valid options are as follows, encoded as JSON:
 | `tls_required`    | If this is true, then the client must perform the TLS/1.2 handshake. Note, this used to be `ssl_required` and has been updated along with the protocol from SSL to TLS. | bool     | optional |
 | `tls_verify`      | If this is true, the client must provide a valid certificate during the TLS handshake.                                                                                  | bool     | optional |
 | `tls_available`   | If this is true, the client can provide a valid certificate during the TLS handshake.                                                                                   | bool     | optional |
-| `connect_urls`    | Server URLs the client can use to connect. WebSocket clients receive WebSocket server URLs in this field.                                                               | [string] | optional |
+| `connect_urls`    | Server addresses in `host:port` form. WebSocket clients receive WebSocket server addresses in this field.                                                               | [string] | optional |
 | `ldm`             | If the server supports _Lame Duck Mode_ notifications, and the current server has transitioned to lame duck, `ldm` will be set to `true`.                               | bool     | optional |
 | `git_commit`      | The git hash at which the NATS server was built.                                                                                                                        | string   | optional |
 | `jetstream`       | Whether the server supports JetStream.                                                                                                                                  | bool     | optional |
@@ -72,9 +72,9 @@ The valid options are as follows, encoded as JSON:
 
 The `connect_urls` field is a list of urls the server may send when a client first connects, and when there are changes to server cluster topology. This field is considered optional, and may be omitted based on server configuration and client protocol level.
 
-When a NATS server cluster expands, an `INFO` message is sent to the client with an updated `connect_urls` list. This cloud-friendly feature asynchronously notifies a client of known servers, allowing it to connect to servers not originally configured.
+Clients that support asynchronous `INFO` can receive an updated `connect_urls` list when the advertised addresses for their transport change.
 
-The `connect_urls` will contain a list of strings with an IP and port, looking like this: `"connect_urls":["10.0.0.184:4333","192.168.129.1:4333","192.168.192.1:4333"]`
+Each entry contains a hostname or IP address and a port. For example, `"connect_urls":["nats.example.com:4222","10.0.0.184:4333"]`.
 
 ### Example
 
