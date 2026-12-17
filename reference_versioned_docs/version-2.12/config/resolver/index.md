@@ -1,6 +1,6 @@
 # resolver
 
-<Aliases aliases="account_resolver, account_resolvers" />
+<Aliases aliases="account_resolver, accounts_resolver" />
 <Reloadable state="reloadable" note="Resolver settings are rebuilt and swapped in on reload, but moving to or from an account resolver — enabling or disabling it — fails the reload." />
 Takes precedence over the value obtained from
 the `operator` if defined.

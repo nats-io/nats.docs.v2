@@ -316,7 +316,7 @@ sections:
           - resolver
         aliases:
           - account_resolver
-          - account_resolvers
+          - accounts_resolver
         description: |-
           Takes precedence over the value obtained from
           the `operator` if defined.
@@ -694,7 +694,7 @@ sections:
         type: string
         default: 64K
         aliases:
-          - max_conns
+          - max_conn
         description: |-
           Maximum number of active client connections.
 
