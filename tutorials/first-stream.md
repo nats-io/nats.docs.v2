@@ -7,8 +7,8 @@ description: Create your first stream, publish to it, and replay stored messages
 
 # 4. Persist messages with JetStream
 
-So far your messages have been fleeting: a subscriber that isn't listening at
-the moment you publish never sees them. In this tutorial you turn on JetStream,
+So far the server hasn't stored your messages. A subscriber that isn't listening
+at the moment you publish never sees them. In this tutorial you turn on JetStream,
 create a **stream** that stores messages durably, publish a few, and then
 **replay** them from the very beginning. By the end you'll have proof that
 the messages survived, sitting in storage, ready to read again.
@@ -22,7 +22,7 @@ the messages survived, sitting in storage, ready to read again.
 
 ## Step 1: Start the server with JetStream
 
-Stop any server you started earlier, then start a new one with the `-js` flag.
+Stop any server you started earlier. Then start a new one with the `-js` flag.
 That flag turns on JetStream, the subsystem that stores messages.
 
 ```bash
@@ -61,8 +61,8 @@ the stream, the server stores every one.
 
 <div class="nats-example" data-type="tutorials-first-stream-publish" data-languages="cli,js,go,python,java,rust,csharp,c"></div>
 
-For each publish you should see two lines: one confirming the message was sent,
-and one confirming the stream stored it with an assigned sequence number:
+For each publish you should see two lines. The first reports the publish. The
+second reports that the stream stored the message and assigned it a sequence number:
 
 ```
 13:42:01 Published 16 bytes to "events.page_loaded"
@@ -73,7 +73,7 @@ and one confirming the stream stored it with an assigned sequence number:
 13:42:01 Stored in Stream: EVENTS Sequence: 3
 ```
 
-Confirm the stream now holds three messages:
+Check that the stream now holds three messages:
 
 ```bash
 nats stream info EVENTS
@@ -95,12 +95,12 @@ State:
 ## Step 4: Replay the stored messages
 
 Now read the messages back. This replays every message the stream holds, oldest
-first, starting from the very first one. Nothing is removed: replaying a stream
-is a read.
+first, starting from the very first one. Replaying a stream is a read, so it
+doesn't delete any messages.
 
 <div class="nats-example" data-type="tutorials-first-stream-replay" data-languages="cli,js,go,python,java,rust,csharp,c"></div>
 
-You should see all three messages, in the order they were published:
+You should see all three messages, in the order you published them:
 
 ```
 [#1] Received JetStream message: stream: EVENTS seq: 1 / pending: 2 / subject: events.page_loaded / time: 2026-06-09 13:42:01
@@ -113,19 +113,19 @@ You should see all three messages, in the order they were published:
 {"page":"/pricing"}
 ```
 
-The command exits on its own once it's read everything stored. Run it again
+The command exits on its own once it reads everything stored. Run it again
 and you'll see the same three messages: the stream still has them.
 
 ## What you built
 
 You enabled JetStream, created the `EVENTS` stream, published three messages into
-it, and replayed all three back from storage. And they were still there to read
-again afterward.
+it, and replayed all three back from storage. The messages were still there to
+read again afterward.
 
 ## Next
 
 - Next tutorial: [Read a stream with a durable consumer](/tutorials/stream-consumer)
-  — a reader that tracks what it's processed and resumes after a restart.
+  — a reader that tracks what it has processed and resumes after a restart.
 - Understand how this works: the [JetStream deep dive](/learn/jetstream) explains
-  what a stream really is, and [Your first stream](/learn/jetstream/your-first-stream)
+  what a stream really is. [Your first stream](/learn/jetstream/your-first-stream)
   walks through every value JetStream filled in for you.

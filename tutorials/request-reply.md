@@ -8,9 +8,9 @@ description: Build a tiny responder service and call it with a request that gets
 # 2. Request and reply
 
 In [Hello NATS](/tutorials/hello-nats) a publisher sent a message and never
-heard back. This time you'll build a two-way conversation: a small **responder**
-that answers questions on a subject, and a **request** that calls it and gets
-exactly one reply. By the end you'll start a `time` service in one terminal
+heard back. This time you'll build a two-way conversation. A small **responder**
+answers questions on a subject, and a **request** calls it and gets exactly one
+reply. By the end you'll start a `time` service in one terminal
 and ask it for the time from another.
 
 <div class="nats-flow" data-scenario="requestReply" data-width="600" data-height="350"></div>
@@ -36,7 +36,7 @@ back as the reply.
      data-type="tutorials-request-reply-responder"
      data-languages="cli,js,go,python,java,rust,csharp,c"></div>
 
-You should see it start up and wait:
+You should see it start and wait:
 
 ```
 17:42:10 Listening on "time" in group "NATS-RPLY-22"
@@ -46,7 +46,7 @@ Leave this terminal running. It's now a service waiting to answer.
 
 ## Step 2: Send a request
 
-Open your second terminal and call the service. `nats request` publishes one
+Open your second terminal. Call the service. `nats request` publishes one
 message on `time` and waits for a single reply, up to the global `--timeout`
 (five seconds by default).
 
@@ -73,11 +73,11 @@ Switch back to your first terminal. You should see the responder log the call:
 ```
 
 Each time you rerun the request in your second terminal, the counter goes up by
-one (`[#1]`, `[#2]`, …) and a fresh reply comes back. Try it a couple of times.
+one (`[#1]`, `[#2]`, …). You also get a fresh reply. Try it a couple of times.
 
 ## Step 4: See what happens with no responder
 
-Stop the responder in your first terminal with `Ctrl+C`, then send the request
+Stop the responder in your first terminal with `Ctrl+C`. Then send the request
 again from your second terminal:
 
 ```bash
@@ -85,7 +85,7 @@ nats request time "" --timeout 2s
 ```
 
 Instead of waiting out the timeout, the request returns right away, because the
-server knows nobody is subscribed to `time`:
+server knows `time` has no subscribers:
 
 ```
 17:43:02 No responders are available
@@ -95,8 +95,8 @@ Start the responder again and the same request succeeds.
 
 ## What you built
 
-You ran a `time` responder and called it with a request, getting exactly one
-reply per call, all over NATS with no shared address between the two sides.
+You ran a `time` responder and called it with a request. Each call got exactly
+one reply, all over NATS with no shared address between the two sides.
 
 ## Next
 

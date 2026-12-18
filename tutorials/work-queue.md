@@ -7,7 +7,7 @@ description: Use a queue group to split a workload across two workers, so each m
 
 In this tutorial you'll run two workers that share one subject and watch
 the server split the work between them. You'll publish six messages to
-`tasks`, and each one goes to exactly one worker — never both. That's a
+`tasks`, and each one goes to exactly one worker, never both. That's a
 **queue group**: a pool of subscribers that share a name and divide the
 load.
 
@@ -66,8 +66,8 @@ You should see the same waiting line:
 17:42:18 Subscribing on tasks
 ```
 
-You now have two workers in one group. Both terminals are idle; neither
-has received anything yet.
+You now have two workers in one group. Both terminals are idle. Neither
+worker has received anything yet.
 
 ## Step 4: Publish the work
 
@@ -77,7 +77,7 @@ with the message number:
 
 <div class="nats-example" data-type="tutorials-work-queue-publish" data-languages="cli,js,go,python,java,rust,csharp,c"></div>
 
-You should see the publisher confirm one line per message:
+You should see the publisher print one line per message:
 
 ```
 17:42:30 Published 6 bytes to "tasks"
@@ -90,9 +90,9 @@ You should see the publisher confirm one line per message:
 
 ## Step 5: Watch the split
 
-Look at your two worker terminals. The six messages are split between
-them: each worker receives some, and no message appears in both. One
-terminal might show:
+Look at your two worker terminals. The server splits the six messages
+between them. Each worker receives some, and no message appears in both.
+One terminal might show:
 
 ```
 [#1] Received on "tasks"
@@ -118,8 +118,8 @@ task 4
 task 6
 ```
 
-The server picks one member per message, so the exact split varies. What
-never varies: every message goes to exactly one worker.
+The server picks one member per message, so the exact split varies. Every
+message always goes to exactly one worker.
 
 Publish again to see it balance once more:
 

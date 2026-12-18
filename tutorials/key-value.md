@@ -7,34 +7,34 @@ description: Put, get, and watch values in a JetStream Key-Value bucket
 
 # 6. Store state in Key-Value
 
-You'll create a Key-Value bucket, put a value into it, read it back, and
-then watch the bucket from a second terminal so you see changes the moment
+You'll create a Key-Value bucket, put a value into it and read it back. Then
+you'll watch the bucket from a second terminal, so you see changes the moment
 they happen. By the end you'll have a tiny live state store you can read,
 write, and observe.
 
 ## What you'll need
 
 - `nats-server` and the `nats` CLI installed (see [1. Hello NATS](/tutorials/hello-nats)).
-- A Key-Value bucket is backed by a JetStream stream, so you'll start the
-  server with JetStream enabled in Step 1.
+- A JetStream stream backs a Key-Value bucket, so you'll start the server
+  with JetStream enabled in Step 1.
 
 ## Step 1: Start the server with JetStream
 
-A Key-Value bucket is stored in JetStream, so start the server with the
-`-js` flag.
+JetStream stores a Key-Value bucket, so start the server with the `-js`
+flag.
 
 ```bash
 nats-server -js
 ```
 
-You should see a startup log line confirming JetStream is on:
+You should see a startup log line that shows JetStream is on:
 
 ```
 [INF] Starting JetStream
 [INF] Server is ready
 ```
 
-Leave this running and open a new terminal for the next steps.
+Leave this running. Open a new terminal for the next steps.
 
 ## Step 2: Create a bucket
 
@@ -42,7 +42,7 @@ Create a bucket called `profiles`. This is where your values will live.
 
 <div class="nats-example" data-type="tutorials-key-value-create-bucket" data-languages="cli,js,go,python,java,rust,csharp,c"></div>
 
-You should see a confirmation with the bucket's configuration:
+You should see the new bucket's configuration:
 
 ```
 Information for Key-Value Store Bucket profiles created 2026-06-09 10:13:41
@@ -57,7 +57,7 @@ Configuration:
 
 ## Step 3: Put a value and read it back
 
-Store a value under a key, then get it back. The key is `sue.color` and the
+Store a value under a key. Then get it back. The key is `sue.color` and the
 value is `blue`.
 
 <div class="nats-example" data-type="tutorials-key-value-put-get" data-languages="cli,js,go,python,java,rust,csharp,c"></div>
@@ -71,12 +71,12 @@ profiles > sue.color revision: 1 created @ ...
 blue
 ```
 
-You now have one value stored and confirmed.
+You now have one value stored and checked.
 
 ## Step 4: Watch the bucket from a second terminal
 
 A watch streams every change to the bucket as it happens. Open a **second
-terminal** and start watching `profiles`.
+terminal**. Start watching `profiles`.
 
 <div class="nats-example" data-type="tutorials-key-value-watch" data-languages="cli,js,go,python,java,rust,csharp,c"></div>
 
@@ -114,7 +114,7 @@ Stop the watch with `Ctrl-C` when you're done.
 
 ## What you built
 
-You have a Key-Value bucket holding live state: you put and got a value,
+You have a Key-Value bucket holding live state. You put and got a value,
 and a watcher in a second terminal received every change the moment it
 happened.
 
