@@ -91,7 +91,7 @@ You should see the publisher confirm one line per message:
 ## Step 5: Watch the split
 
 Look at your two worker terminals. The six messages are split between
-them: each worker receives some, and no message appears in both. One
+them: each worker usually receives some, and no message appears in both. One
 terminal might show:
 
 ```

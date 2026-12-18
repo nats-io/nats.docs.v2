@@ -10,7 +10,7 @@ description: Read a stream with a durable consumer, acknowledge each message, an
 In the [previous tutorial](/tutorials/first-stream) you stored messages in a
 **stream**. Now you'll read them with a durable **consumer**: pull each
 message, acknowledge it, then stop and start again and watch the consumer
-pick up exactly where it left off — no message read twice, none skipped.
+pick up after the last message you acknowledged.
 
 <div class="nats-flow" data-scenario="jetStreamConsumersAnimated" data-width="600" data-height="350"></div>
 
@@ -72,8 +72,7 @@ You should see a `Messages` count of `3` in the `State` block.
 ## Step 2: Add a durable consumer
 
 Create a durable pull consumer named `worker` on the `EVENTS` stream. A pull
-consumer hands you messages when you ask for them, and acknowledges them one at
-a time.
+consumer hands you messages when you ask for them, and you acknowledge each one.
 
 <div class="nats-example" data-type="tutorials-stream-consumer-add-consumer" data-languages="cli,js,go,python,java,rust,csharp,c"></div>
 
@@ -111,7 +110,7 @@ Acknowledged message
 
 `{"page":"/home"}` is the message body, the first one you published. `pending: 2`
 tells you two more messages are waiting, and the `Acknowledged message` line
-confirms the server recorded that you're done with this one.
+shows the CLI sent the acknowledgment for this one.
 
 Run the same command once more to read and acknowledge the second message:
 
@@ -175,8 +174,8 @@ read every message. Nothing was redelivered, and nothing was missed.
 ## What you built
 
 A durable consumer that pulls messages from a stream, acknowledges each one, and
-resumes after a restart, so your reader always picks up exactly where it left
-off, with nothing read twice and nothing skipped.
+resumes after a restart, so your reader picks up after the last message it
+acknowledged.
 
 ## Next
 
