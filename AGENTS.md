@@ -23,6 +23,12 @@ bd close <id>         # Complete work
 bd dolt push          # Push beads data to remote
 ```
 
+## Writing docs
+
+Follow the `docs-style` skill (`.agents/skills/docs-style/`) with
+`.dev/docs-style.md` when you write or edit a page, and the Writing Style
+section of CLAUDE.md.
+
 ## Non-Interactive Shell Commands
 
 **ALWAYS use non-interactive flags** with file operations to avoid hanging on confirmation prompts.
